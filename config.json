@@ -1,0 +1,134 @@
+{
+  "appName": "Birthday Surprise TV",
+  "version": "2.1",
+
+  "remote": {
+    "enabled": true,
+    "pollIntervalSeconds": 15,
+    "requestTimeoutSeconds": 8,
+    "fallbackToUsb": true
+  },
+
+  "theme": {
+    "selected": "romantic_hearts",
+    "automaticMixedTheme": false,
+    "backgroundAnimation": true
+  },
+
+  "celebration": {
+    "title": "Happy Birthday",
+    "subtitle": "Our Beautiful Journey",
+    "openingDurationSeconds": 12,
+    "finaleDurationSeconds": 20,
+    "repeatShow": false
+  },
+
+  "countdown": {
+    "enabled": true,
+    "durationSeconds": 120,
+    "displayMode": "corner",
+    "position": "top-right",
+    "size": "medium",
+    "opacity": 0.95,
+    "showHearts": true,
+    "showTitle": true,
+    "title": "A Special Moment",
+    "heartbeatLastSeconds": 10,
+    "playMusicDuringCountdown": false,
+    "startCelebrationAtZero": true
+  },
+
+  "schedule": {
+    "enabled": false,
+    "date": "",
+    "time": "",
+    "timezone": "Asia/Kolkata"
+  },
+
+  "media": {
+    "autoDetect": true,
+    "skipInvalidFiles": true,
+    "sortBy": "filename",
+    "playbackMode": "mixed",
+    "photosBetweenVideos": 4,
+    "transitionMinMs": 800,
+    "transitionMaxMs": 1200
+  },
+
+  "photos": {
+    "folder": "photos",
+    "minDurationSeconds": 5,
+    "maxDurationSeconds": 7,
+    "randomDuration": true,
+    "shuffle": false,
+    "scaleType": "fit",
+    "cinematicBackground": true,
+    "supportedFormats": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp"
+    ],
+    "transitions": [
+      "crossfade",
+      "kenBurns",
+      "polaroid",
+      "slide",
+      "zoom",
+      "heartReveal"
+    ]
+  },
+
+  "videos": {
+    "folder": "videos",
+    "shuffle": false,
+    "playFullVideo": false,
+    "maxDurationSeconds": 10,
+    "startPositionSeconds": 0,
+    "originalAudio": true,
+    "scaleType": "fit",
+    "supportedFormats": [
+      "mp4",
+      "m4v",
+      "webm"
+    ]
+  },
+
+  "music": {
+    "enabled": true,
+    "folder": "music",
+    "countdownTrack": "countdown.mp3",
+    "fallbackToFirstTrack": true,
+    "excludeCountdownTrackFromPlaylist": true,
+    "shuffle": false,
+    "loopPlaylist": true,
+    "volume": 0.65,
+    "volumeDuringVideo": 0.12,
+    "fadeInDurationMs": 2000,
+    "fadeOutDurationMs": 4000,
+    "stopWhenShowEnds": true
+  },
+
+  "quotes": {
+    "enabled": true,
+    "file": "quotes.json",
+    "repeatQuotes": false
+  },
+
+  "effects": {
+    "floatingHearts": true,
+    "goldenParticles": true,
+    "rosePetals": true,
+    "confetti": true,
+    "fireworks": true,
+    "animatedText": true,
+    "finaleCollage": true,
+    "cinematicTransitions": true,
+    "memoryChapters": true
+  },
+
+  "finale": {
+    "title": "Forever & Always",
+    "signature": "With All My Love"
+  }
+}

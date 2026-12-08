@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "deviceId": "sony-tv-01",
+  "commandId": "initial-001",
+  "action": "idle",
+  "issuedAt": null,
+  "expiresAt": null,
+  "countdownSeconds": 120,
+  "scheduledTime": null
+}
