@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "shuffle": false,
+  "showAfterEveryPhotos": 4,
+  "showBetweenVideos": true,
+  "defaultDurationSeconds": 7,
+  "quotes": [
+    {
+      "id": "q1",
+      "text": "Every moment with you is a beautiful memory.",
+      "subtitle": "Forever and always",
+      "language": "en",
+      "animation": "fade",
+      "theme": "burgundy",
+      "durationSeconds": 7
+    },
+    {
+      "id": "q2",
+      "text": "तुझी साथ हीच माझ्या आयुष्यातली सर्वात सुंदर भेट आहे.",
+      "subtitle": "वाढदिवसाच्या हार्दिक शुभेच्छा!",
+      "language": "mr",
+      "animation": "slideUp",
+      "theme": "rose",
+      "durationSeconds": 7
+    }
+  ]
+}
