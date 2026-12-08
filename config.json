@@ -1,20 +1,17 @@
 {
   "appName": "Birthday Surprise TV",
   "version": "2.1",
-
   "remote": {
     "enabled": true,
     "pollIntervalSeconds": 15,
     "requestTimeoutSeconds": 8,
     "fallbackToUsb": true
   },
-
   "theme": {
     "selected": "romantic_hearts",
     "automaticMixedTheme": false,
     "backgroundAnimation": true
   },
-
   "celebration": {
     "title": "Happy Birthday",
     "subtitle": "Our Beautiful Journey",
@@ -22,29 +19,37 @@
     "finaleDurationSeconds": 20,
     "repeatShow": false
   },
-
   "countdown": {
     "enabled": true,
-    "durationSeconds": 120,
-    "displayMode": "corner",
-    "position": "top-right",
-    "size": "medium",
-    "opacity": 0.95,
-    "showHearts": true,
-    "showTitle": true,
-    "title": "A Special Moment",
-    "heartbeatLastSeconds": 10,
-    "playMusicDuringCountdown": false,
+    "corner": {
+      "enabled": true,
+      "durationSeconds": 120,
+      "position": "top-right",
+      "size": "medium",
+      "opacity": 0.95,
+      "showHearts": true,
+      "showTitle": true,
+      "title": "A Special Moment",
+      "playMusic": false
+    },
+    "fullscreen": {
+      "enabled": true,
+      "durationSeconds": 60,
+      "title": "Something Beautiful Is Coming...",
+      "subtitle": "A special moment for a special person",
+      "showHearts": true,
+      "showParticles": true,
+      "playMusic": true,
+      "heartbeatLastSeconds": 10
+    },
     "startCelebrationAtZero": true
   },
-
   "schedule": {
     "enabled": false,
     "date": "",
     "time": "",
     "timezone": "Asia/Kolkata"
   },
-
   "media": {
     "autoDetect": true,
     "skipInvalidFiles": true,
@@ -54,7 +59,6 @@
     "transitionMinMs": 800,
     "transitionMaxMs": 1200
   },
-
   "photos": {
     "folder": "photos",
     "minDurationSeconds": 5,
@@ -78,7 +82,6 @@
       "heartReveal"
     ]
   },
-
   "videos": {
     "folder": "videos",
     "shuffle": false,
@@ -93,7 +96,6 @@
       "webm"
     ]
   },
-
   "music": {
     "enabled": true,
     "folder": "music",
@@ -108,13 +110,11 @@
     "fadeOutDurationMs": 4000,
     "stopWhenShowEnds": true
   },
-
   "quotes": {
     "enabled": true,
     "file": "quotes.json",
     "repeatQuotes": false
   },
-
   "effects": {
     "floatingHearts": true,
     "goldenParticles": true,
@@ -126,7 +126,6 @@
     "cinematicTransitions": true,
     "memoryChapters": true
   },
-
   "finale": {
     "title": "Forever & Always",
     "signature": "With All My Love"
