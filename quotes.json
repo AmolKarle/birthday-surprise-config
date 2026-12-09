@@ -1,14 +1,14 @@
 {
-  "enabled": true,
+  "enabled": false,
   "shuffle": false,
-  "showAfterEveryPhotos": 4,
-  "showBetweenVideos": true,
+  "showAfterEveryPhotos": 6,
+  "showBetweenVideos": false,
   "defaultDurationSeconds": 7,
   "quotes": [
     {
       "id": "q1",
       "text": "Every moment with you is a beautiful memory.",
-      "subtitle": "Forever and always you",
+      "subtitle": "Forever and always",
       "language": "en",
       "animation": "fade",
       "theme": "burgundy",
