@@ -84,7 +84,7 @@
   },
   "videos": {
     "folder": "videos",
-    "shuffle": true,
+    "shuffle": false,
     "playFullVideo": true,
     "maxDurationSeconds": 10,
     "startPositionSeconds": 0,
