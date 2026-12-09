@@ -34,7 +34,7 @@
     },
     "fullscreen": {
       "enabled": true,
-      "durationSeconds": 60,
+      "durationSeconds": 30,
       "title": "Something Beautiful Is Coming...",
       "subtitle": "A special moment for a special person",
       "showHearts": true,
