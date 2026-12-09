@@ -45,9 +45,9 @@
     "startCelebrationAtZero": true
   },
   "schedule": {
-    "enabled": false,
+    "enabled": true,
     "date": "2026-12-10",
-    "time": "00:35",
+    "time": "01:00",
     "timezone": "Asia/Kolkata"
   },
   "media": {
