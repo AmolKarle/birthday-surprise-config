@@ -85,10 +85,10 @@
   "videos": {
     "folder": "videos",
     "shuffle": false,
-    "playFullVideo": false,
+    "playFullVideo": true,
     "maxDurationSeconds": 10,
     "startPositionSeconds": 0,
-    "originalAudio": true,
+    "originalAudio": false,
     "scaleType": "fit",
     "supportedFormats": [
       "mp4",
