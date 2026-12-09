@@ -1,10 +1,10 @@
 {
   "enabled": true,
   "deviceId": "sony-tv-01",
-  "commandId": "a8be7883-8240-40c4-9fa9-15baf20d6407",
-  "action": "start_countdown",
-  "issuedAt": "2026-12-09T18:40:38.754Z",
-  "expiresAt": "2026-12-09T18:50:38.754Z",
+  "commandId": "5a1aa446-849a-4be4-b790-38625a011df7",
+  "action": "refresh_config",
+  "issuedAt": "2026-12-09T18:40:59.843Z",
+  "expiresAt": "2026-12-09T18:50:59.843Z",
   "countdownSeconds": 180,
   "scheduledTime": null
 }
