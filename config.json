@@ -64,7 +64,7 @@
     "minDurationSeconds": 5,
     "maxDurationSeconds": 7,
     "randomDuration": true,
-    "shuffle": false,
+    "shuffle": true,
     "scaleType": "fit",
     "cinematicBackground": true,
     "supportedFormats": [
@@ -84,7 +84,7 @@
   },
   "videos": {
     "folder": "videos",
-    "shuffle": false,
+    "shuffle": true,
     "playFullVideo": true,
     "maxDurationSeconds": 10,
     "startPositionSeconds": 0,
