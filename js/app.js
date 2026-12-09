@@ -12,7 +12,29 @@ async function save(path,data,sha){if(!$("token").value.trim())throw Error("Ente
 async function run(fn){if(busy)return;busy=true;document.querySelectorAll("button").forEach(b=>b.disabled=true);try{await fn()}catch(e){status(e.message)}finally{busy=false;document.querySelectorAll("button").forEach(b=>b.disabled=false)}}
 function element(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
 function field(parent,obj,key){const v=obj[key];if(v&&typeof v==="object"&&!Array.isArray(v)){const fs=element("fieldset");fs.append(element("legend",key));parent.append(fs);Object.keys(v).forEach(k=>field(fs,v,k));return}const label=element("label",key.replace(/([A-Z])/g," $1"));let input;if(key==="selected"||key==="position"||key==="size"){input=element("select");const opts=key==="selected"?themes:key==="position"?["top-right","top-left","bottom-right","bottom-left"]:["small","medium","large"];for(const s of opts){const o=element("option",s);o.value=s;input.append(o)}input.value=v}else{input=element("input");input.type=typeof v==="boolean"?"checkbox":typeof v==="number"?"number":key==="date"?"date":key==="time"?"time":"text";if(typeof v==="boolean")input.checked=v;else input.value=Array.isArray(v)?v.join(", "):v??"";if(typeof v==="number")input.step="any"}input.addEventListener("input",()=>{obj[key]=typeof v==="boolean"?input.checked:typeof v==="number"?Number(input.value):Array.isArray(v)?input.value.split(",").map(s=>s.trim()).filter(Boolean):input.value});label.append(input);parent.append(label)}
-function render(){const tabs=$("tabs"),fields=$("fields");tabs.replaceChildren();fields.replaceChildren();for(const g of groups){const b=element("button",g);b.className=g===active?"active":"";b.onclick=()=>{active=g;render()};tabs.append(b)}const obj=config.data[active];if(obj)Object.keys(obj).forEach(k=>field(fields,obj,k))}
+const themePreviews=[
+["Romantic Hearts","#291521","#641F3D","#E9C98B","#D89BAA","#FFF5EA","♡"],
+["Royal Golden","#100C08","#493519","#FFD700","#E9C98B","#FFF8E7","✦"],
+["Birthday Party","#21113D","#663399","#FFDA86","#FF79B0","#FFFFFF","✧"],
+["Dreamy Night","#080D21","#253C78","#C2C9FF","#88B8FF","#FFFFFF","★"],
+["Rose Garden","#291019","#782B49","#FFC4D5","#E86B91","#FFF5EA","❀"],
+["Beautiful Memories","#B89A7B","#E9D8C2","#694635","#A36C53","#38251C","♡"]];
+function themeGallery(parent,obj){
+ const grid=element("div");grid.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0";
+ parent.append(element("p","Choose a cinematic theme. Preview illustrations use the TV palette; they are not actual screenshots."));
+ themes.forEach((id,i)=>{
+ const [name,bg,gradient,gold,rose,ink,symbol]=themePreviews[i];
+ const b=element("button");b.type="button";b.setAttribute("aria-pressed",String(obj.selected===id));b.style.cssText="padding:6px;display:block;width:100%;border:2px solid "+(obj.selected===id?"#e9c98b":"transparent");
+ const preview=element("div");preview.style.cssText="aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-radius:6px;background:radial-gradient(ellipse at 20% 10%,"+rose+"66,transparent 60%),linear-gradient(135deg,"+bg+","+gradient+");color:"+ink+";font-family:Georgia,serif";
+ for(let j=0;j<12;j++){const p=element("span",symbol);p.style.cssText="position:absolute;left:"+((j*37+7)%96)+"%;top:"+((j*23+4)%90)+"%;font-size:"+(8+j%4*3)+"px;opacity:.32;color:"+rose;preview.append(p)}
+ const title=element("strong","Happy Birthday");title.style.cssText="z-index:1;color:"+gold+";font-size:15px;text-shadow:0 0 9px "+rose;preview.append(title);
+ const frames=element("div");frames.style.cssText="display:flex;gap:4px;z-index:1";
+ for(let k=0;k<3;k++){const f=element("span",symbol);f.style.cssText="display:grid;place-items:center;width:24px;height:19px;border:1px solid "+gold+";background:"+bg+";color:"+rose;frames.append(f)}preview.append(frames);
+ const subtitle=element("small","Forever & Always");subtitle.style.color=ink;preview.append(subtitle);
+ b.append(preview,element("div",name+(obj.selected===id?" ✓":"")));b.onclick=()=>{obj.selected=id;obj.automaticMixedTheme=false;render()};grid.append(b)
+ });parent.append(grid);parent.append(element("p","Select a theme, then click Save settings. The next celebration uses one theme throughout."));
+}
+function render(){const tabs=$("tabs"),fields=$("fields");tabs.replaceChildren();fields.replaceChildren();for(const g of groups){const b=element("button",g);b.className=g===active?"active":"";b.onclick=()=>{active=g;render()};tabs.append(b)}const obj=config.data[active];if(obj){if(active==="theme"){themeGallery(fields,obj);Object.keys(obj).filter(k=>k!=="selected"&&k!=="automaticMixedTheme").forEach(k=>field(fields,obj,k))}else Object.keys(obj).forEach(k=>field(fields,obj,k))}}
 function renderQuotes(){const root=$("quotes");root.replaceChildren();const settings=element("fieldset");settings.append(element("legend","Quote settings"));for(const k of Object.keys(quotes.data))if(k!=="quotes")field(settings,quotes.data,k);root.append(settings);quotes.data.quotes.forEach((q,i)=>{const row=element("div");row.className="quote";for(const k of ["text","subtitle","language","animation","theme","durationSeconds"])field(row,q,k);const b=element("button","Delete quote");b.onclick=()=>{quotes.data.quotes.splice(i,1);renderQuotes()};row.append(b);root.append(row)})}
 async function load(){status("Loading…");[config,quotes]=await Promise.all([read("config.json"),read("quotes.json")]);render();renderQuotes();status("Settings loaded. Enter token to save.")}
 $("reload").onclick=()=>run(load);
