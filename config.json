@@ -61,9 +61,9 @@
   },
   "photos": {
     "folder": "photos",
-    "minDurationSeconds": 5,
-    "maxDurationSeconds": 7,
-    "randomDuration": true,
+    "minDurationSeconds": 3,
+    "maxDurationSeconds": 5,
+    "randomDuration": false,
     "shuffle": true,
     "scaleType": "fit",
     "cinematicBackground": true,
