@@ -1,10 +1,10 @@
 {
   "enabled": true,
   "deviceId": "sony-tv-01",
-  "commandId": "1ccb754e-87b2-4d05-bc90-8bb5738faf33",
-  "action": "stop",
-  "issuedAt": "2026-12-13T20:04:59.647Z",
-  "expiresAt": "2026-12-13T20:14:59.647Z",
+  "commandId": "3c08cfbe-6f92-4c28-a6df-969674254b59",
+  "action": "cancel",
+  "issuedAt": "2026-12-13T20:05:07.304Z",
+  "expiresAt": "2026-12-13T20:15:07.304Z",
   "countdownSeconds": 180,
   "scheduledTime": null
 }
